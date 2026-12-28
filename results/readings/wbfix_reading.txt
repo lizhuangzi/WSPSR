@@ -1,0 +1,9 @@
+1b64: none 26.53 | fixed recipe, diagnosis as written: gain -1.33 clean cost 0.86 | fixed recipe, tone step removed: gain +0.06 clean cost 0.48 | session's own edit -0.13 | true pipeline + recipe +0.37
+   search info: {"picked": 1, "steps": 2223}
+24e1: none 26.53 | fixed recipe, diagnosis as written: gain -2.83 clean cost 1.28 | fixed recipe, tone step removed: gain -0.04 clean cost 0.63 | session's own edit -1.86 | true pipeline + recipe +0.37
+   search info: {"picked": 4, "steps": 2223}
+E1 both above the as-written recipe gain by > 0.15: True
+E2 both gains > +0.15: False
+E3 both gains > -0.15: True
+E4 neither above the true-pipeline recipe by > 0.15: True
+E5 clean cost <= 1.0 in both: True

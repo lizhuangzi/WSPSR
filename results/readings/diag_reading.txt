@@ -1,0 +1,44 @@
+LR fidelity of each session's degradation program to the true pipeline: mean RGB PSNR (dB) on 100 B100 images.
+gain = the session's source gain PSNR-Y (dB) from agent_<case>.json.
+H:blur_jpeg: bicubic 28.30; true kernel only 28.27
+   01b2 fidelity  35.79  (minus bicubic  +7.48, minus true kernel only  +7.52)  gain  1.32
+   0b88 fidelity  33.75  (minus bicubic  +5.45, minus true kernel only  +5.48)  gain  1.24
+   fc93 fidelity  33.75  (minus bicubic  +5.45, minus true kernel only  +5.48)  gain  1.23
+H:blur_noise: bicubic 29.32; true kernel only 31.39; true pipeline, other seed 28.43
+   1cbf fidelity  28.32  (minus bicubic  -1.00, minus true kernel only  -3.06)  gain  1.66
+   6b54 fidelity  28.34  (minus bicubic  -0.99, minus true kernel only  -3.05)  gain  1.66
+   919f fidelity  28.32  (minus bicubic  -1.01, minus true kernel only  -3.07)  gain  1.66
+H:blur_noise_jpeg: bicubic 28.78; true kernel only 30.10; true pipeline, other seed 30.96
+   d5dd fidelity  30.82  (minus bicubic  +2.04, minus true kernel only  +0.72)  gain  0.93
+   d6cc fidelity  30.73  (minus bicubic  +1.96, minus true kernel only  +0.63)  gain  0.91
+K:aniso: bicubic 37.68
+   56da fidelity  48.97  (minus bicubic +11.29)  gain  0.99
+   e222 fidelity  57.76  (minus bicubic +20.08)  gain  1.12
+K:disk: bicubic 36.33
+   48ea fidelity  54.98  (minus bicubic +18.65)  gain  1.74
+   6a22 fidelity  44.89  (minus bicubic  +8.55)  gain  0.95
+   bf18 fidelity  56.65  (minus bicubic +20.31)  gain  1.79
+K:ghost: bicubic 28.01
+   2fa3 fidelity  38.82  (minus bicubic +10.81)  gain  4.42
+   463c fidelity  32.19  (minus bicubic  +4.18)  gain  3.20
+   c72b fidelity  38.38  (minus bicubic +10.37)  gain  4.44
+O:adobe_as_srgb: bicubic 29.34; true kernel only 34.95
+   67a2 fidelity  34.14  (minus bicubic  +4.81, minus true kernel only  -0.80)  gain  2.03
+   bd5f fidelity  32.00  (minus bicubic  +2.67, minus true kernel only  -2.95)  gain  2.11
+O:matrix_601_709: bicubic 32.60; true kernel only 42.90
+   671b fidelity  42.85  (minus bicubic +10.25, minus true kernel only  -0.06)  gain  2.26
+   831c fidelity  42.73  (minus bicubic +10.13, minus true kernel only  -0.18)  gain  2.29
+   eb3a fidelity  41.21  (minus bicubic  +8.61, minus true kernel only  -1.70)  gain  1.75
+O:s_curve: bicubic 22.16; true kernel only 22.02
+   73b4 fidelity  39.45  (minus bicubic +17.30, minus true kernel only +17.43)  gain  3.65
+   84fa fidelity  40.89  (minus bicubic +18.73, minus true kernel only +18.87)  gain  5.12
+   fda8 fidelity  38.18  (minus bicubic +16.02, minus true kernel only +16.15)  gain  3.32
+O:white_balance: bicubic 28.65; true kernel only 28.91
+   1b64 fidelity  27.46  (minus bicubic  -1.20, minus true kernel only  -1.45)  gain -0.13
+   24e1 fidelity  22.77  (minus bicubic  -5.88, minus true kernel only  -6.13)  gain -1.86
+
+above plain bicubic: 21 of 26 sessions (expected >= 23 of 26, 80%); failed to run: 0
+K:aniso and K:disk sessions with fidelity >= 45 dB: 4 of 5 (expected all, 60%)
+white-balance programs below the true-kernel-only reference: 2 of 2 (expected both, 70%)
+Spearman (fidelity minus bicubic, source gain) over 26 sessions: +0.51 (expected > 0, 80%; > 0.5, 45%)
+highest-fidelity session has the highest gain (within 0.15 dB) in 10 of 10 pipelines (expected >= 6 of 10, 40%)

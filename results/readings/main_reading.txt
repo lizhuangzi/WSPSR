@@ -1,0 +1,108 @@
+
+source gain, PSNR-Y dB (none = absolute)
+                            none      bsrnet  realesrnet       dcls1       dcls2        zssr   cmap_true      cmap_D       agent    search_D true_search
+H:blur_jpeg                23.13        1.25        1.03        0.30        0.02       -0.21        0.00        0.01        1.26        1.08        1.18
+H:blur_noise               23.87        0.89        1.04        0.04        0.12       -0.80        0.06        0.06        1.66        1.55        1.63
+H:blur_noise_jpeg          23.58        0.88        0.63        0.06        0.02       -0.22       -0.01       -0.01        0.92        0.78        0.83
+K:aniso                    25.93       -0.27       -0.43       -0.10        0.47       -0.24        0.00        0.00        1.05        0.98        1.04
+K:disk                     25.23        0.39        0.24        1.09        1.09        0.01        0.00        0.00        1.49        1.32        1.68
+K:ghost                    21.45        1.20        1.15        0.69        0.30        0.34       -0.00       -0.00        4.02        3.93        5.01
+O:adobe_as_srgb            23.74        1.49        1.45        2.25        2.32        0.02        0.31        0.23        2.07        1.87        3.04
+O:matrix_601_709           24.56        0.77        0.60        0.49        1.81       -0.05        0.10        0.01        2.10        2.01        2.33
+O:s_curve                  21.35       -0.38       -0.45        0.13        0.12       -0.01        2.75        2.77        4.03        4.54        4.82
+O:white_balance            26.53       -0.90       -1.07       -0.34       -0.31       -0.40        0.29       -3.16       -0.99       -2.08        0.37
+
+gain on aligned PSNR-Y dB
+                            none      bsrnet  realesrnet       dcls1       dcls2        zssr   cmap_true      cmap_D       agent    search_D true_search
+H:blur_jpeg                 0.00        1.18        1.06        0.26        0.03       -0.21        0.00        0.01        1.18        1.02        1.12
+H:blur_noise                0.00        0.80        0.87       -0.00        0.08       -0.85        0.06        0.05        1.40        1.30        1.38
+H:blur_noise_jpeg           0.00        0.86        0.73        0.07        0.03       -0.22       -0.01       -0.01        0.88        0.75        0.80
+K:aniso                     0.00       -0.37       -0.47       -0.09        0.39       -0.25        0.00        0.00        0.94        0.86        0.91
+K:disk                      0.00        0.23        0.18        0.96        0.96       -0.00        0.00        0.00        1.33        1.17        1.51
+K:ghost                     0.00        0.95        0.98        0.52        0.29        0.23       -0.00        0.00        3.74        3.64        4.72
+O:adobe_as_srgb             0.00        1.25        1.21        2.28        2.31        0.02       -0.01        0.01        1.90        1.89        2.51
+O:matrix_601_709            0.00        0.58        0.49        0.46        1.72       -0.05        0.00        0.00        1.98        1.89        2.04
+O:s_curve                   0.00        0.45        0.53        0.47        0.55       -0.02       -0.09       -0.07        1.55        1.77        1.87
+O:white_balance             0.00       -0.99       -1.10       -0.29       -0.31       -0.41        0.09       -0.02       -0.24       -0.43        0.18
+
+clean cost dB over 328 bicubic images
+                            none      bsrnet  realesrnet       dcls1       dcls2        zssr   cmap_true      cmap_D       agent    search_D true_search
+H:blur_jpeg                 0.00        2.52        2.60        0.50        0.80        0.93        0.06        0.05        0.29        0.73        0.75
+H:blur_noise                0.00        2.52        2.60        0.50        0.80        0.88        0.41        0.42        0.13        0.63        0.60
+H:blur_noise_jpeg           0.00        2.52        2.60        0.50        0.80        0.93        0.16        0.16        0.26        0.72        0.71
+K:aniso                     0.00        2.52        2.60        0.50        0.80        0.86        0.00        0.00        0.25        0.64        0.64
+K:disk                      0.00        2.52        2.60        0.50        0.80        0.84        0.00        0.00        0.49        0.66        0.68
+K:ghost                     0.00        2.52        2.60        0.50        0.80        0.89        0.00        0.00        0.42        0.91        0.88
+O:adobe_as_srgb             0.00        2.52        2.60        0.50        0.80        0.83        1.79        1.94        0.37        0.89        0.86
+O:matrix_601_709            0.00        2.52        2.60        0.50        0.80        0.83        0.93        0.01        0.36        0.68        0.74
+O:s_curve                   0.00        2.52        2.60        0.50        0.80        0.80        6.39        5.67        0.46        0.76        0.88
+O:white_balance             0.00        2.52        2.60        0.50        0.80        0.84        1.19        5.15        0.37        1.07        0.74
+
+share of clean images losing more than 3 dB
+                            none      bsrnet  realesrnet       dcls1       dcls2        zssr   cmap_true      cmap_D       agent    search_D true_search
+H:blur_jpeg                 0.00        0.36        0.38        0.01        0.03        0.01        0.00        0.00        0.01        0.01        0.01
+H:blur_noise                0.00        0.36        0.38        0.01        0.03        0.01        0.00        0.00        0.00        0.01        0.01
+H:blur_noise_jpeg           0.00        0.36        0.38        0.01        0.03        0.01        0.00        0.00        0.01        0.01        0.01
+K:aniso                     0.00        0.36        0.38        0.01        0.03        0.01        0.00        0.00        0.00        0.00        0.00
+K:disk                      0.00        0.36        0.38        0.01        0.03        0.01        0.00        0.00        0.00        0.01        0.01
+K:ghost                     0.00        0.36        0.38        0.01        0.03        0.01        0.00        0.00        0.00        0.02        0.01
+O:adobe_as_srgb             0.00        0.36        0.38        0.01        0.03        0.01        0.20        0.23        0.00        0.02        0.03
+O:matrix_601_709            0.00        0.36        0.38        0.01        0.03        0.01        0.09        0.00        0.00        0.01        0.02
+O:s_curve                   0.00        0.36        0.38        0.01        0.03        0.01        0.85        0.80        0.00        0.02        0.02
+O:white_balance             0.00        0.36        0.38        0.01        0.03        0.01        0.10        0.72        0.01        0.06        0.01
+
+SSIM-Y on source
+                            none      bsrnet  realesrnet       dcls1       dcls2        zssr   cmap_true      cmap_D       agent    search_D true_search
+H:blur_jpeg                0.582       0.642       0.644       0.590       0.580       0.565       0.582       0.582       0.644       0.640       0.643
+H:blur_noise               0.581       0.667       0.676       0.595       0.589       0.487       0.593       0.592       0.696       0.694       0.698
+H:blur_noise_jpeg          0.591       0.646       0.647       0.594       0.591       0.573       0.590       0.590       0.647       0.644       0.647
+K:aniso                    0.735       0.707       0.717       0.728       0.749       0.725       0.735       0.735       0.766       0.765       0.768
+K:disk                     0.699       0.706       0.715       0.743       0.743       0.700       0.699       0.699       0.757       0.752       0.762
+K:ghost                    0.550       0.587       0.594       0.572       0.564       0.557       0.550       0.550       0.726       0.724       0.758
+O:adobe_as_srgb            0.633       0.691       0.706       0.738       0.740       0.635       0.641       0.644       0.735       0.740       0.758
+O:matrix_601_709           0.674       0.695       0.705       0.699       0.747       0.672       0.676       0.675       0.758       0.756       0.764
+O:s_curve                  0.651       0.658       0.665       0.673       0.675       0.651       0.644       0.648       0.730       0.740       0.745
+O:white_balance            0.759       0.712       0.720       0.746       0.748       0.745       0.763       0.750       0.751       0.744       0.766
+
+LPIPS on source
+                            none      bsrnet  realesrnet       dcls1       dcls2        zssr   cmap_true      cmap_D       agent    search_D true_search
+H:blur_jpeg                0.568       0.473       0.475       0.578       0.584       0.522       0.564       0.565       0.498       0.471       0.469
+H:blur_noise               0.709       0.430       0.423       0.719       0.722       0.609       0.628       0.629       0.397       0.382       0.378
+H:blur_noise_jpeg          0.590       0.465       0.465       0.604       0.599       0.547       0.582       0.583       0.485       0.464       0.461
+K:aniso                    0.338       0.381       0.374       0.345       0.301       0.324       0.338       0.338       0.301       0.291       0.283
+K:disk                     0.421       0.381       0.372       0.328       0.326       0.391       0.421       0.421       0.308       0.303       0.287
+K:ghost                    0.350       0.418       0.404       0.362       0.368       0.334       0.350       0.350       0.322       0.313       0.289
+O:adobe_as_srgb            0.529       0.399       0.386       0.317       0.316       0.514       0.522       0.516       0.342       0.326       0.306
+O:matrix_601_709           0.443       0.393       0.381       0.390       0.308       0.427       0.443       0.442       0.315       0.307       0.294
+O:s_curve                  0.488       0.428       0.421       0.434       0.429       0.473       0.513       0.506       0.358       0.330       0.326
+O:white_balance            0.312       0.387       0.382       0.337       0.331       0.293       0.291       0.303       0.321       0.323       0.295
+
+sessions per pipeline and their gains:
+  H:blur_jpeg          agent n=3 [1.32, 1.24, 1.23]   search_D n=3 [1.2, 1.03, 1.01]
+  H:blur_noise         agent n=3 [1.66, 1.66, 1.66]   search_D n=3 [1.53, 1.63, 1.49]
+  H:blur_noise_jpeg    agent n=2 [0.93, 0.91]   search_D n=2 [0.77, 0.78]
+  K:aniso              agent n=2 [0.99, 1.12]   search_D n=2 [0.91, 1.05]
+  K:disk               agent n=3 [1.74, 0.95, 1.79]   search_D n=3 [1.61, 0.71, 1.65]
+  K:ghost              agent n=3 [4.42, 3.2, 4.44]   search_D n=3 [4.32, 3.13, 4.32]
+  O:adobe_as_srgb      agent n=2 [2.03, 2.11]   search_D n=2 [1.7, 2.04]
+  O:matrix_601_709     agent n=3 [2.26, 2.29, 1.75]   search_D n=3 [2.16, 2.17, 1.72]
+  O:s_curve            agent n=3 [3.65, 5.12, 3.32]   search_D n=3 [4.62, 4.88, 4.11]
+  O:white_balance      agent n=2 [-0.13, -1.86]   search_D n=2 [-1.33, -2.83]
+named (missing or failed parts): none
+
+R1 agent against the best blind network (plain PSNR), above/level/below:
+  O: 2/0/2 of 4  [('O:adobe_as_srgb', 'below'), ('O:matrix_601_709', 'above'), ('O:s_curve', 'above'), ('O:white_balance', 'below')]
+  K: 3/0/0 of 3  [('K:aniso', 'above'), ('K:disk', 'above'), ('K:ghost', 'above')]
+  H: 1/2/0 of 3  [('H:blur_jpeg', 'level'), ('H:blur_noise', 'above'), ('H:blur_noise_jpeg', 'level')]
+  R1 holds (above in >= 3 of 4 O): False
+R2 on O: agent against best blind on aligned PSNR: above in 2  [('O:adobe_as_srgb', 'below'), ('O:matrix_601_709', 'above'), ('O:s_curve', 'above'), ('O:white_balance', 'level')]
+         agent against cmap of its own D on plain PSNR: above in 4  [('O:adobe_as_srgb', 'above'), ('O:matrix_601_709', 'above'), ('O:s_curve', 'above'), ('O:white_balance', 'above')]
+  R2 holds (>= 3 of 4 on both): False
+R3 agent mean clean cost <= 1.0 dB in 10 of 10; R3 holds (>= 9 of 10): True; outside: []
+   blind networks with clean cost > 1.0 dB (first pipeline's clean figures; the same in all): {'bsrnet': 2.52, 'realesrnet': 2.6, 'dcls1': 0.5, 'dcls2': 0.8}
+R4 agent against search_D: above/level/below 4/5/1 of 10  [('H:blur_jpeg', 'above'), ('H:blur_noise', 'level'), ('H:blur_noise_jpeg', 'level'), ('K:aniso', 'level'), ('K:disk', 'above'), ('K:ghost', 'level'), ('O:adobe_as_srgb', 'above'), ('O:matrix_601_709', 'level'), ('O:s_curve', 'below'), ('O:white_balance', 'above')]
+   search_D against true_search: 0/4/6  shortfall dB [('H:blur_jpeg', 0.11), ('H:blur_noise', 0.08), ('H:blur_noise_jpeg', 0.05), ('K:aniso', 0.06), ('K:disk', 0.35), ('K:ghost', 1.08), ('O:adobe_as_srgb', 1.17), ('O:matrix_601_709', 0.32), ('O:s_curve', 0.29), ('O:white_balance', 2.45)]
+   agent within 0.5 dB of true_search in 6 of 10
+
+expectations to check by hand against the log: R1 75%; R2 45%; K >= 2/3 70%; H >= 2/3 50%; all four blind clean cost > 1.0 60%; R3 55%; all 26 usable 60% (altered from 30); level with search_D in >= 6/10 60%, above in >= 3/10 15%; within 0.5 dB of true_search in >= 6/10 45%; S-curve missed 50% (per-session search_D against true_search, see 'each').
+   S-curve: true_search gain 4.82, search_D per session [4.62, 4.88, 4.11]

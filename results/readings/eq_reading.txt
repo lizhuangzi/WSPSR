@@ -1,0 +1,18 @@
+Equal-cost comparison. Source gain PSNR-Y dB (clean cost on the 328 test images); margin 0.15.
+pipeline             | case | agent | eq (a*, matched) | full | stored search_D | agent vs eq | cost eq-agent | full-stored | full-eq
+H:blur_jpeg          | 0b88 |  1.24 (0.21) |  0.24 (0.09) a*=0.2 m |  1.01 (0.83) |  1.03 (0.73) | above | -0.12 | -0.01 | +0.78
+H:blur_noise         | 919f |  1.66 (0.12) |  0.32 (0.08) a*=0.1 m |  1.46 (0.74) |  1.49 (0.64) | above | -0.04 | -0.02 | +1.14
+H:blur_noise_jpeg    | d6cc |  0.91 (0.29) |  0.17 (0.12) a*=0.2 m |  0.76 (0.85) |  0.78 (0.72) | above | -0.17 | -0.02 | +0.59
+K:aniso              | 56da |  0.99 (0.20) |  0.27 (0.17) a*=0.2 m |  0.85 (0.72) |  0.91 (0.63) | above | -0.03 | -0.06 | +0.58
+K:disk               | 48ea |  1.74 (0.62) |  0.52 (0.62) a*=0.3 m |  1.59 (0.74) |  1.61 (0.67) | above | -0.01 | -0.02 | +1.06
+K:ghost              | c72b |  4.44 (0.33) |  0.66 (0.28) a*=0.2 m |  4.34 (0.97) |  4.32 (0.91) | above | -0.05 | +0.02 | +3.68
+O:adobe_as_srgb      | bd5f |  2.11 (0.43) |  0.47 (0.71) a*=0.3 m |  2.21 (0.60) |  2.04 (0.93) | above | +0.28 | +0.17 | +1.74
+O:matrix_601_709     | eb3a |  1.75 (0.31) |  0.13 (0.15) a*=0.1 m |  1.70 (0.74) |  1.72 (0.67) | above | -0.16 | -0.02 | +1.56
+O:s_curve            | 73b4 |  3.65 (0.55) |  0.25 (0.17) a*=0.1 m |  4.56 (1.00) |  4.62 (0.89) | above | -0.38 | -0.07 | +4.30
+O:white_balance      | 1b64 | -0.13 (0.29) |  0.09 (0.15) a*=0.2 m | -1.32 (0.95) | -1.33 (0.86) | below | -0.14 | +0.01 | -1.41
+
+matched on the validation images in 10 of 10
+X2  test clean cost of eq within 0.2 dB of the session's in 8 of 10 (needed 8): HOLDS (expected 65%)
+X1  agent above eq in 9, below in 1 of 10 (needed >= 6 above, <= 2 below): HOLDS (expected 55%)
+X3  full within 0.3 dB of the stored search_D in 10 of 10 (needed 8): HOLDS (expected 85%)
+eq below full by more than 0.15 dB in 9 of 10 (expected >= 6, 70%)

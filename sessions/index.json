@@ -1,0 +1,212 @@
+{
+ "01b2": {
+  "group": "main",
+  "pipeline": "H:blur_jpeg",
+  "folder": "sessions/main/H_blur_jpeg__01b2"
+ },
+ "0b88": {
+  "group": "main",
+  "pipeline": "H:blur_jpeg",
+  "folder": "sessions/main/H_blur_jpeg__0b88"
+ },
+ "fc93": {
+  "group": "main",
+  "pipeline": "H:blur_jpeg",
+  "folder": "sessions/main/H_blur_jpeg__fc93"
+ },
+ "1cbf": {
+  "group": "main",
+  "pipeline": "H:blur_noise",
+  "folder": "sessions/main/H_blur_noise__1cbf"
+ },
+ "6b54": {
+  "group": "main",
+  "pipeline": "H:blur_noise",
+  "folder": "sessions/main/H_blur_noise__6b54"
+ },
+ "919f": {
+  "group": "main",
+  "pipeline": "H:blur_noise",
+  "folder": "sessions/main/H_blur_noise__919f"
+ },
+ "d5dd": {
+  "group": "main",
+  "pipeline": "H:blur_noise_jpeg",
+  "folder": "sessions/main/H_blur_noise_jpeg__d5dd"
+ },
+ "d6cc": {
+  "group": "main",
+  "pipeline": "H:blur_noise_jpeg",
+  "folder": "sessions/main/H_blur_noise_jpeg__d6cc"
+ },
+ "56da": {
+  "group": "main",
+  "pipeline": "K:aniso",
+  "folder": "sessions/main/K_aniso__56da"
+ },
+ "e222": {
+  "group": "main",
+  "pipeline": "K:aniso",
+  "folder": "sessions/main/K_aniso__e222"
+ },
+ "48ea": {
+  "group": "main",
+  "pipeline": "K:disk",
+  "folder": "sessions/main/K_disk__48ea"
+ },
+ "6a22": {
+  "group": "main",
+  "pipeline": "K:disk",
+  "folder": "sessions/main/K_disk__6a22"
+ },
+ "bf18": {
+  "group": "main",
+  "pipeline": "K:disk",
+  "folder": "sessions/main/K_disk__bf18"
+ },
+ "2fa3": {
+  "group": "main",
+  "pipeline": "K:ghost",
+  "folder": "sessions/main/K_ghost__2fa3"
+ },
+ "463c": {
+  "group": "main",
+  "pipeline": "K:ghost",
+  "folder": "sessions/main/K_ghost__463c"
+ },
+ "c72b": {
+  "group": "main",
+  "pipeline": "K:ghost",
+  "folder": "sessions/main/K_ghost__c72b"
+ },
+ "67a2": {
+  "group": "main",
+  "pipeline": "O:adobe_as_srgb",
+  "folder": "sessions/main/O_adobe_as_srgb__67a2"
+ },
+ "bd5f": {
+  "group": "main",
+  "pipeline": "O:adobe_as_srgb",
+  "folder": "sessions/main/O_adobe_as_srgb__bd5f"
+ },
+ "671b": {
+  "group": "main",
+  "pipeline": "O:matrix_601_709",
+  "folder": "sessions/main/O_matrix_601_709__671b"
+ },
+ "831c": {
+  "group": "main",
+  "pipeline": "O:matrix_601_709",
+  "folder": "sessions/main/O_matrix_601_709__831c"
+ },
+ "eb3a": {
+  "group": "main",
+  "pipeline": "O:matrix_601_709",
+  "folder": "sessions/main/O_matrix_601_709__eb3a"
+ },
+ "73b4": {
+  "group": "main",
+  "pipeline": "O:s_curve",
+  "folder": "sessions/main/O_s_curve__73b4"
+ },
+ "84fa": {
+  "group": "main",
+  "pipeline": "O:s_curve",
+  "folder": "sessions/main/O_s_curve__84fa"
+ },
+ "fda8": {
+  "group": "main",
+  "pipeline": "O:s_curve",
+  "folder": "sessions/main/O_s_curve__fda8"
+ },
+ "1b64": {
+  "group": "main",
+  "pipeline": "O:white_balance",
+  "folder": "sessions/main/O_white_balance__1b64"
+ },
+ "24e1": {
+  "group": "main",
+  "pipeline": "O:white_balance",
+  "folder": "sessions/main/O_white_balance__24e1"
+ },
+ "4bd6": {
+  "group": "no_forward_program",
+  "pipeline": "H:blur_noise",
+  "folder": "sessions/no_forward_program/H_blur_noise__4bd6"
+ },
+ "5cc0": {
+  "group": "no_forward_program",
+  "pipeline": "K:aniso",
+  "folder": "sessions/no_forward_program/K_aniso__5cc0"
+ },
+ "d7d9": {
+  "group": "no_forward_program",
+  "pipeline": "O:s_curve",
+  "folder": "sessions/no_forward_program/O_s_curve__d7d9"
+ },
+ "e12d": {
+  "group": "no_forward_program",
+  "pipeline": "H:blur_jpeg",
+  "folder": "sessions/no_forward_program/H_blur_jpeg__e12d"
+ },
+ "f74c": {
+  "group": "no_forward_program",
+  "pipeline": "K:ghost",
+  "folder": "sessions/no_forward_program/K_ghost__f74c"
+ },
+ "325a": {
+  "group": "no_forward_program",
+  "pipeline": "O:matrix_601_709",
+  "folder": "sessions/no_forward_program/O_matrix_601_709__325a"
+ },
+ "8b4b": {
+  "group": "no_forward_program",
+  "pipeline": "H:blur_noise_jpeg",
+  "folder": "sessions/no_forward_program/H_blur_noise_jpeg__8b4b"
+ },
+ "64ce": {
+  "group": "no_forward_program",
+  "pipeline": "K:disk",
+  "folder": "sessions/no_forward_program/K_disk__64ce"
+ },
+ "d63c": {
+  "group": "no_forward_program",
+  "pipeline": "O:adobe_as_srgb",
+  "folder": "sessions/no_forward_program/O_adobe_as_srgb__d63c"
+ },
+ "d96b": {
+  "group": "no_forward_program",
+  "pipeline": "O:white_balance",
+  "folder": "sessions/no_forward_program/O_white_balance__d96b"
+ },
+ "ee52": {
+  "group": "local_luminance",
+  "pipeline": "L:demosaic",
+  "folder": "sessions/local_luminance/L_demosaic__ee52"
+ },
+ "a9df": {
+  "group": "local_luminance",
+  "pipeline": "L:lateral_ca",
+  "folder": "sessions/local_luminance/L_lateral_ca__a9df"
+ },
+ "ad27": {
+  "group": "local_luminance",
+  "pipeline": "L:vignette",
+  "folder": "sessions/local_luminance/L_vignette__ad27"
+ },
+ "25da": {
+  "group": "local_luminance",
+  "pipeline": "L:demosaic",
+  "folder": "sessions/local_luminance/L_demosaic__25da"
+ },
+ "222a": {
+  "group": "local_luminance",
+  "pipeline": "L:lateral_ca",
+  "folder": "sessions/local_luminance/L_lateral_ca__222a"
+ },
+ "db3f": {
+  "group": "local_luminance",
+  "pipeline": "L:vignette",
+  "folder": "sessions/local_luminance/L_vignette__db3f"
+ }
+}

@@ -1,0 +1,10 @@
+Astra sessions without a degradation program (one per pipeline). Source gain PSNR-Y dB (clean cost); margin 0.15.
+pipeline       | no-D case gain (cost) | Astra with-D sessions gain (cost) | zssr | lowest with-D minus no-D
+H:blur_noise_jpeg | 8b4b -1.21 (0.30) | 0.93 (0.23) 0.91 (0.29) | -0.22 (0.93) | +2.12
+K:disk         | 64ce  0.77 (0.12) | 1.74 (0.62) 0.95 (0.29) 1.79 (0.57) |  0.01 (0.84) | +0.18
+O:adobe_as_srgb | d63c  1.91 (0.16) | 2.03 (0.31) 2.11 (0.43) |  0.02 (0.83) | +0.12
+O:white_balance | d96b  0.19 (0.20) | -0.13 (0.29) -1.86 (0.45) | -0.40 (0.84) | -2.05
+
+Y1  lowest with-D session above the no-D session by > 0.15 in 2 of 3 (needed 3): DOES NOT HOLD (expected 75%)
+no-D gain > 0.15 in 3 of 3 (expected >= 1, 60%); clean cost <= 1.0 in 4 of 3 (expected all, 80%)
+no-D on the tone curve above 1 dB: no (expected 25%)

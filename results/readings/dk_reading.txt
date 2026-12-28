@@ -1,0 +1,23 @@
+Kernel-basis control: the fixed back-end fed by a DCLS-estimated kernel (two settings) against the same back-end
+fed by the session's degradation program (search_D). Network 1, PSNR-Y dB, margin 0.15.
+pipeline             | dcls1  dcls2 | kernel basis (cost) | search_D (n) (cost) | agent | search_D vs kb | agent vs kb | per
+H:blur_jpeg          |  -0.20  -0.04 |  -0.04 (0.59) dcls2 |   1.08 (3) (0.73) |   1.26 | above | above | 0.5446
+H:blur_noise         |   0.05   0.16 |   0.16 (0.63) dcls2 |   1.55 (3) (0.63) |   1.66 | above | above | 0.5446
+H:blur_noise_jpeg    |  -0.12  -0.03 |  -0.03 (0.59) dcls2 |   0.78 (2) (0.72) |   0.92 | above | above | 0.5446
+K:aniso              |  -0.04   0.33 |   0.33 (0.61) dcls2 |   0.98 (2) (0.64) |   1.05 | above | above | 0.5446
+K:disk               |   0.69   0.70 |   0.70 (0.64) dcls2 |   1.32 (3) (0.66) |   1.49 | above | above | 0.5446
+K:ghost              |   0.05   0.37 |   0.37 (0.61) dcls2 |   3.93 (3) (0.91) |   4.02 | above | above | 0.5446
+O:adobe_as_srgb      |   2.29   2.11 |   2.29 (0.70) dcls1 |   1.87 (2) (0.89) |   2.07 | below | below | 0.5446
+O:matrix_601_709     |   0.77   1.57 |   1.57 (0.67) dcls2 |   2.01 (3) (0.68) |   2.10 | above | above | 0.5446
+O:s_curve            |  -0.01   0.01 |   0.01 (0.64) dcls2 |   4.54 (3) (0.76) |   4.03 | above | above | 0.5446
+O:white_balance      |  -0.07  -0.13 |  -0.07 (0.36) dcls1 |  -2.08 (2) (1.07) |  -0.99 | below | below | 0.5446
+
+U1  search_D above the kernel basis in 8 of 10, level in 0, below in 2 (needed >= 6 above, <= 1 below): DOES NOT HOLD
+U2-K  above in 3 of 3 (level 0, below 0) (needed 2): HOLDS
+U2-H  above in 3 of 3 (level 0, below 0) (needed 2): HOLDS
+      O group: above 2, level 0, below 2 of 4 (no rule)
+U3  kernel basis gain > 0.15 in 6 of 10 (needed 8): DOES NOT HOLD
+U4  white balance, kernel basis above search_D: HOLDS
+S-curve, search_D above the kernel basis: yes
+No rule: agent (own edit) against the kernel basis: above 8, level 0, below 2 of 10
+Failed parts: none
