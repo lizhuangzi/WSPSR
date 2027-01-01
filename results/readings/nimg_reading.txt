@@ -1,0 +1,148 @@
+
+## sr_main_conds:K:ghost   unedited PSNR-Y 21.45
+  bsrnet                 gain   1.20  clean cost  2.52  LPIPS 0.418
+  true_search            gain   5.01  clean cost  0.88  LPIPS 0.289
+  zssr                   gain   0.34  clean cost  0.89  LPIPS 0.334
+  20 images  2fa3        gain   4.42  clean cost  0.46  LPIPS 0.307  search_D   4.32
+  20 images  463c        gain   3.20  clean cost  0.48  LPIPS 0.345  search_D   3.13
+  20 images  c72b        gain   4.44  clean cost  0.33  LPIPS 0.315  search_D   4.32
+  20 images  mean 4.02, range 3.20 to 4.44
+  10 images  62b1        gain   4.87  clean cost  0.48  LPIPS 0.310  search_D   4.63  | vs 20-image mean +0.84 (outside their range +-0.15) | vs best blind (bsrnet) +3.67
+   1 images  0fe0        gain  -0.72  clean cost  0.27  LPIPS 0.312  search_D  -0.72  | vs 20-image mean -4.74 (outside their range +-0.15) | vs best blind (bsrnet) -1.92
+
+## sr_main_conds:O:s_curve   unedited PSNR-Y 21.35
+  cdformer_iso           gain   0.18  clean cost  0.11  LPIPS 0.434
+  true_search            gain   4.82  clean cost  0.88  LPIPS 0.326
+  zssr                   gain  -0.01  clean cost  0.80  LPIPS 0.473
+  20 images  73b4        gain   3.65  clean cost  0.55  LPIPS 0.387  search_D   4.62
+  20 images  84fa        gain   5.12  clean cost  0.55  LPIPS 0.327  search_D   4.88
+  20 images  fda8        gain   3.32  clean cost  0.28  LPIPS 0.360  search_D   4.11
+  20 images  mean 4.03, range 3.32 to 5.12
+  10 images  c8d1        gain   3.52  clean cost  0.55  LPIPS 0.404  search_D   4.32  | vs 20-image mean -0.51 (inside their range +-0.15) | vs best blind (cdformer_iso) +3.34
+   1 images  a49d        gain   3.61  clean cost  0.52  LPIPS 0.395  search_D   4.55  | vs 20-image mean -0.42 (inside their range +-0.15) | vs best blind (cdformer_iso) +3.43
+
+
+## sr_main_conds:H:blur_noise   unedited PSNR-Y 23.87
+  cdformer_aniso         gain   1.75  clean cost  0.63  LPIPS 0.383
+  true_search            gain   1.63  clean cost  0.60  LPIPS 0.378
+  zssr                   gain  -0.80  clean cost  0.88  LPIPS 0.609
+  20 images  1cbf        gain   1.66  clean cost  0.20  LPIPS 0.392  search_D   1.53
+  20 images  6b54        gain   1.66  clean cost  0.05  LPIPS 0.410  search_D   1.63
+  20 images  919f        gain   1.66  clean cost  0.12  LPIPS 0.390  search_D   1.49
+  20 images  mean 1.66, range 1.66 to 1.66
+  10 images  c7db        gain   1.49  clean cost  0.16  LPIPS 0.411  search_D   1.47  | vs 20-image mean -0.17 (outside their range +-0.15) | vs best blind (cdformer_aniso) -0.26
+   1 images  a0f7        gain   1.55  clean cost  0.22  LPIPS 0.397  search_D   1.51  | vs 20-image mean -0.11 (inside their range +-0.15) | vs best blind (cdformer_aniso) -0.20
+
+## sr_main_conds:K:aniso   unedited PSNR-Y 25.93
+  cdformer_aniso         gain   0.61  clean cost  0.63  LPIPS 0.300
+  true_search            gain   1.04  clean cost  0.64  LPIPS 0.283
+  zssr                   gain  -0.24  clean cost  0.86  LPIPS 0.324
+  20 images  56da        gain   0.99  clean cost  0.20  LPIPS 0.308  search_D   0.91
+  20 images  e222        gain   1.12  clean cost  0.31  LPIPS 0.294  search_D   1.05
+  20 images  mean 1.05, range 0.99 to 1.12
+  10 images  440c        gain  -2.62  clean cost  0.22  LPIPS 0.322  search_D  -2.60  | vs 20-image mean -3.68 (outside their range +-0.15) | vs best blind (cdformer_aniso) -3.23
+   1 images  eec4        gain   1.04  clean cost  0.45  LPIPS 0.296  search_D   0.83  | vs 20-image mean -0.01 (inside their range +-0.15) | vs best blind (cdformer_aniso) +0.43
+
+
+## sr_main_conds:H:blur_jpeg   unedited PSNR-Y 23.13
+  bsrnet                 gain   1.25  clean cost  2.52  LPIPS 0.473
+  true_search            gain   1.18  clean cost  0.75  LPIPS 0.469
+  zssr                   gain  -0.21  clean cost  0.93  LPIPS 0.522
+  20 images  01b2        gain   1.32  clean cost  0.38  LPIPS 0.497  search_D   1.20
+  20 images  0b88        gain   1.24  clean cost  0.21  LPIPS 0.503  search_D   1.03
+  20 images  fc93        gain   1.23  clean cost  0.27  LPIPS 0.495  search_D   1.01
+  20 images  mean 1.26, range 1.23 to 1.32
+  10 images  93dc        gain   1.21  clean cost  0.35  LPIPS 0.499  search_D   1.01  | vs 20-image mean -0.05 (inside their range +-0.15) | vs best blind (bsrnet) -0.04
+   1 images  bf75        gain   1.24  clean cost  0.54  LPIPS 0.499  search_D   1.01  | vs 20-image mean -0.02 (inside their range +-0.15) | vs best blind (bsrnet) -0.01
+
+## sr_main_conds:H:blur_noise_jpeg   unedited PSNR-Y 23.58
+  bsrnet                 gain   0.88  clean cost  2.52  LPIPS 0.465
+  true_search            gain   0.83  clean cost  0.71  LPIPS 0.461
+  zssr                   gain  -0.22  clean cost  0.93  LPIPS 0.547
+  20 images  d5dd        gain   0.93  clean cost  0.23  LPIPS 0.483  search_D   0.77
+  20 images  d6cc        gain   0.91  clean cost  0.29  LPIPS 0.487  search_D   0.78
+  20 images  mean 0.92, range 0.91 to 0.93
+  10 images  a812        gain   0.92  clean cost  0.25  LPIPS 0.487  search_D   0.79  | vs 20-image mean +0.00 (inside their range +-0.15) | vs best blind (bsrnet) +0.04
+   1 images  7a4d        gain   0.75  clean cost  0.27  LPIPS 0.501  search_D   0.68  | vs 20-image mean -0.17 (outside their range +-0.15) | vs best blind (bsrnet) -0.13
+
+## sr_main_conds:K:disk   unedited PSNR-Y 25.23
+  cdformer_aniso         gain   1.18  clean cost  0.63  LPIPS 0.325
+  true_search            gain   1.68  clean cost  0.68  LPIPS 0.287
+  zssr                   gain   0.01  clean cost  0.84  LPIPS 0.391
+  20 images  48ea        gain   1.74  clean cost  0.62  LPIPS 0.305  search_D   1.61
+  20 images  6a22        gain   0.95  clean cost  0.29  LPIPS 0.319  search_D   0.71
+  20 images  bf18        gain   1.79  clean cost  0.57  LPIPS 0.300  search_D   1.65
+  20 images  mean 1.49, range 0.95 to 1.79
+  10 images  e94b        gain   1.80  clean cost  0.41  LPIPS 0.302  search_D   1.67  | vs 20-image mean +0.31 (inside their range +-0.15) | vs best blind (cdformer_aniso) +0.62
+   1 images  508f        gain   0.89  clean cost  0.26  LPIPS 0.332  search_D   0.73  | vs 20-image mean -0.60 (inside their range +-0.15) | vs best blind (cdformer_aniso) -0.28
+
+## sr_main_conds:O:adobe_as_srgb   unedited PSNR-Y 23.74
+  cdformer_iso           gain   2.45  clean cost  0.11  LPIPS 0.309
+  true_search            gain   3.04  clean cost  0.86  LPIPS 0.306
+  zssr                   gain   0.02  clean cost  0.83  LPIPS 0.514
+  20 images  67a2        gain   2.03  clean cost  0.31  LPIPS 0.331  search_D   1.70
+  20 images  bd5f        gain   2.11  clean cost  0.43  LPIPS 0.353  search_D   2.04
+  20 images  mean 2.07, range 2.03 to 2.11
+  10 images  10e1        gain   2.59  clean cost  0.35  LPIPS 0.327  search_D   2.53  | vs 20-image mean +0.52 (outside their range +-0.15) | vs best blind (cdformer_iso) +0.14
+   1 images  ccea        gain   2.59  clean cost  0.45  LPIPS 0.316  search_D   2.62  | vs 20-image mean +0.53 (outside their range +-0.15) | vs best blind (cdformer_iso) +0.14
+
+## sr_main_conds:O:matrix_601_709   unedited PSNR-Y 24.56
+  cdformer_aniso         gain   1.88  clean cost  0.63  LPIPS 0.308
+  true_search            gain   2.33  clean cost  0.74  LPIPS 0.294
+  zssr                   gain  -0.05  clean cost  0.83  LPIPS 0.427
+  20 images  671b        gain   2.26  clean cost  0.46  LPIPS 0.303  search_D   2.16
+  20 images  831c        gain   2.29  clean cost  0.31  LPIPS 0.305  search_D   2.17
+  20 images  eb3a        gain   1.75  clean cost  0.31  LPIPS 0.338  search_D   1.72
+  20 images  mean 2.10, range 1.75 to 2.29
+  10 images  d692        gain   1.46  clean cost  0.38  LPIPS 0.357  search_D   1.44  | vs 20-image mean -0.64 (outside their range +-0.15) | vs best blind (cdformer_aniso) -0.42
+   1 images  5cdb        gain   2.11  clean cost  0.43  LPIPS 0.305  search_D   1.98  | vs 20-image mean +0.01 (inside their range +-0.15) | vs best blind (cdformer_aniso) +0.24
+
+## sr_main_conds:O:white_balance   unedited PSNR-Y 26.53
+  cdformer_iso           gain   0.08  clean cost  0.11  LPIPS 0.315
+  true_search            gain   0.37  clean cost  0.74  LPIPS 0.295
+  zssr                   gain  -0.40  clean cost  0.84  LPIPS 0.293
+  20 images  1b64        gain  -0.13  clean cost  0.29  LPIPS 0.314  search_D  -1.33
+  20 images  24e1        gain  -1.86  clean cost  0.45  LPIPS 0.328  search_D  -2.83
+  20 images  mean -0.99, range -1.86 to -0.13
+  10 images  ddb8        gain  -3.02  clean cost  0.29  LPIPS 0.321  search_D  -3.32  | vs 20-image mean -2.03 (outside their range +-0.15) | vs best blind (cdformer_iso) -3.10
+   1 images  00c8        gain   0.39  clean cost  0.39  LPIPS 0.304  search_D   0.15  | vs 20-image mean +1.38 (outside their range +-0.15) | vs best blind (cdformer_iso) +0.32
+
+
+## sr_main_conds:H:blur_noise   unedited PSNR-Y 23.87
+  cdformer_aniso         gain   1.75  clean cost  0.63  LPIPS 0.383
+  true_search            gain   1.63  clean cost  0.60  LPIPS 0.378
+  zssr                   gain  -0.80  clean cost  0.88  LPIPS 0.609
+  20 images  1cbf        gain   1.66  clean cost  0.20  LPIPS 0.392  search_D   1.53
+  20 images  6b54        gain   1.66  clean cost  0.05  LPIPS 0.410  search_D   1.63
+  20 images  919f        gain   1.66  clean cost  0.12  LPIPS 0.390  search_D   1.49
+  20 images  mean 1.66, range 1.66 to 1.66
+  10 images  0a9d        gain   1.50  clean cost  0.09  LPIPS 0.411  search_D   1.45  | vs 20-image mean -0.16 (outside their range +-0.15) | vs best blind (cdformer_aniso) -0.26
+
+## sr_main_conds:K:aniso   unedited PSNR-Y 25.93
+  cdformer_aniso         gain   0.61  clean cost  0.63  LPIPS 0.300
+  true_search            gain   1.04  clean cost  0.64  LPIPS 0.283
+  zssr                   gain  -0.24  clean cost  0.86  LPIPS 0.324
+  20 images  56da        gain   0.99  clean cost  0.20  LPIPS 0.308  search_D   0.91
+  20 images  e222        gain   1.12  clean cost  0.31  LPIPS 0.294  search_D   1.05
+  20 images  mean 1.05, range 0.99 to 1.12
+  10 images  d7a2        gain  -3.60  clean cost  0.60  LPIPS 0.341  search_D  -4.73  | vs 20-image mean -4.65 (outside their range +-0.15) | vs best blind (cdformer_aniso) -4.21
+
+## sr_main_conds:O:matrix_601_709   unedited PSNR-Y 24.56
+  cdformer_aniso         gain   1.88  clean cost  0.63  LPIPS 0.308
+  true_search            gain   2.33  clean cost  0.74  LPIPS 0.294
+  zssr                   gain  -0.05  clean cost  0.83  LPIPS 0.427
+  20 images  671b        gain   2.26  clean cost  0.46  LPIPS 0.303  search_D   2.16
+  20 images  831c        gain   2.29  clean cost  0.31  LPIPS 0.305  search_D   2.17
+  20 images  eb3a        gain   1.75  clean cost  0.31  LPIPS 0.338  search_D   1.72
+  20 images  mean 2.10, range 1.75 to 2.29
+  10 images  2f99        gain   1.96  clean cost  0.22  LPIPS 0.327  search_D   1.91  | vs 20-image mean -0.14 (inside their range +-0.15) | vs best blind (cdformer_aniso) +0.09
+
+## sr_main_conds:O:white_balance   unedited PSNR-Y 26.53
+  cdformer_iso           gain   0.08  clean cost  0.11  LPIPS 0.315
+  true_search            gain   0.37  clean cost  0.74  LPIPS 0.295
+  zssr                   gain  -0.40  clean cost  0.84  LPIPS 0.293
+  20 images  1b64        gain  -0.13  clean cost  0.29  LPIPS 0.314  search_D  -1.33
+  20 images  24e1        gain  -1.86  clean cost  0.45  LPIPS 0.328  search_D  -2.83
+  20 images  mean -0.99, range -1.86 to -0.13
+  10 images  1fcc        gain  -0.35  clean cost  0.30  LPIPS 0.314  search_D  -2.45  | vs 20-image mean +0.65 (inside their range +-0.15) | vs best blind (cdformer_iso) -0.42
+

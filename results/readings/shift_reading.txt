@@ -1,0 +1,7 @@
+K:ghost, PSNR-Y on the 200 test images, border 16 px. Unedited at zero shift: 21.30
+none  gain at zero shift +0.00 | best global shift (dx, dy) = (2, 1) HR px, gain there +1.95 | change +1.95
+0fe0  gain at zero shift -0.72 | best global shift (dx, dy) = (2, 1) HR px, gain there +4.47 | change +5.19
+62b1  gain at zero shift +4.91 | best global shift (dx, dy) = (0, 0) HR px, gain there +4.91 | change +0.00
+c72b  gain at zero shift +4.48 | best global shift (dx, dy) = (0, 0) HR px, gain there +4.48 | change +0.00
+2fa3  gain at zero shift +4.46 | best global shift (dx, dy) = (0, 0) HR px, gain there +4.46 | change +0.00
+463c  gain at zero shift +3.24 | best global shift (dx, dy) = (-1, -1) HR px, gain there +3.98 | change +0.74

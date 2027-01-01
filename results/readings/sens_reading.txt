@@ -1,0 +1,18 @@
+pipeline              LLM          seed0        rerun0       seed1        seed2        | lim0.5       lim2.0      (gain (clean cost))
+K:disk                1.74 (0.62)  1.61 (0.67)  1.59 (0.74)  1.57 (0.73)  1.60 (0.70) |  1.54 (0.63) same         | picks 4 4 4 2 4
+H:blur_noise_jpeg     0.91 (0.29)  0.78 (0.72)  0.76 (0.85)  0.77 (0.86)  0.77 (0.82) |  0.79 (0.65) same         | picks 4 4 4 2 4
+O:adobe_as_srgb       2.11 (0.43)  2.04 (0.93)  2.21 (0.60)  2.20 (0.61)  2.18 (0.61) | same          2.16 (1.12) | picks 0 1 1 0 4
+H:blur_jpeg           1.24 (0.21)  1.03 (0.73)  1.01 (0.83)  1.01 (0.84)  1.00 (0.81) |  1.02 (0.66) same         | picks 4 4 4 2 4
+H:blur_noise          1.66 (0.12)  1.49 (0.64)  1.46 (0.74)  1.48 (0.71)  1.48 (0.69) |  1.48 (0.57) same         | picks 4 4 4 2 4
+K:aniso               0.99 (0.20)  0.91 (0.63)  0.85 (0.72)  0.83 (0.73)  0.85 (0.71) |  0.90 (0.40) same         | picks 4 4 4 1 4
+K:ghost               4.44 (0.33)  4.32 (0.91)  4.34 (0.97)  4.32 (0.70)  4.27 (0.73) |  4.25 (0.50) same         | picks 4 2 2 1 4
+O:s_curve             3.65 (0.55)  4.62 (0.89)  4.56 (1.00)  4.71 (0.84)  4.83 (0.58) | same         same         | picks 0 2 1 0 0
+O:white_balance      -0.13 (0.29) -1.33 (0.86) -1.32 (0.95) -1.40 (1.01) -1.46 (1.25) | same         -1.45 (1.01) | picks 1 2 0 1 2
+O:matrix_601_709      1.75 (0.31)  1.72 (0.67)  1.70 (0.74)  1.69 (0.76)  1.70 (0.72) |  1.68 (0.63) same         | picks 4 4 4 2 4
+
+E1 spread of gain over three seeds <= 0.15 in 8 of 10 (needed 8; expected 55%)
+E2 spread of clean cost over three seeds <= 0.15 in 6 of 10 (needed 8; expected 55%)
+E3 verdict LLM vs fixed recipe (higher / tied / lower) the same for seeds 1 and 2 as for seed 0 in 7 of 10 (needed 8; expected 60%)
+E4 LLM clean cost below the fixed recipe's in 20 of 20 seed runs (needed 20; expected 80%)
+E5 limit 0.5: fixed recipe's clean cost above the LLM's in 10 of 10 (needed 7; expected 55%)
+E6 limit 0.5: gain within 0.15 of the limit-1.0 gain in 7 of 7 changed picks (needed 6 of 8; expected 60%)

@@ -1,0 +1,75 @@
+# Reproducing the source adaptation
+
+1. **Reserve evaluation scenes.** Use the 50 images in the order returned by `R.fit_hr()`. Use indices 0 through 37 for the paired training data. Reserve indices 38 through 49 for checkpoint selection and full-frame checks. The preliminary comparison scripts use only the first 30 or 38 generic images. Use all ten unpaired observations for source identification.
+2. **Identify the final encoding.** Run `inspect_case.py`, `fingerprint.py` and `spatial.py` through the GPU runner. In target 1, the mean absolute difference across horizontal neighbors was 6.10 levels at JPEG block boundaries and 3.34 to 3.67 at each of the other seven phases. All ten images shared aligned 8 by 8 coefficient lattices. Convert decoded RGB to BT.601 luminance, subtract 128 and take orthonormal DCTs of non-overlapping blocks. For each candidate IJG quality, measure cosine concentration at the table's integer multiples, restricting to coefficients of magnitude above 4. Quality 41 won separately on every target over qualities 35 through 47. The scores at 41 ranged from 0.710 to 0.984. The lattice surviving in decoded RGB is strong evidence that JPEG came last.
+3. **Check color and scale.** Use `modelcheck.py` to compare four x4 reducers, each followed by a quality-41 JPEG round trip. On plain bicubic images, mean high-frequency chroma-to-luma log power was -1.15, versus -2.20 in the targets. The OpenCV encoder's default 4:2:0 sampling after antialiased bicubic gave -2.29. Its vertical and horizontal chroma-difference parity ratios were 0.85 and 0.87, versus 0.87 and 0.87 in the source. Compare luma DCT occupancy in three frequency annuli within each of three low-frequency contrast strata. The nine bicubic-plus-JPEG occupancy differences were within one standard error of the targets. Unfiltered cubic reached 4.94 standard errors and bilinear reached 4.15. Box reduction was plausible, reaching 1.90. Use antialiased bicubic with the original model's pixel-center convention. The JPEG quality is better identified than the reduction kernel or its subpixel alignment.
+4. **Estimate only supported changes.** The ten scenes were darker on average. Mean channel intensities were about 86, 88 and 84 against 108, 113 and 104 in the generic set. The target thumbnails include night lighting, a shaded waterfall and a mushroom in shade. Per-image edge-to-center brightness varied widely in both sets. These observations do not identify a common exposure factor, tone curve or spatial gain. Retain the RGB tone scale. Luma spectral shape, fine color correlations and pixel phase after compression gave no clear reason to add blur, sensor noise or a mosaic operation. Weak effects before quantization are difficult to distinguish.
+5. **Generate pairs.** `degrade.py` applies separable fourfold Keys cubic reduction (a = -0.5, width 16 per axis, half-sample symmetric boundary extension), rounds and clips to RGB8, and uses OpenCV to encode and decode a quality-41 JPEG. Return decoded RGB8. Training pairs use the untouched corresponding HR pixels as labels. Ordinary pairs use `R.bicubic`.
+
+6. **Train the shared network.** Run the stages in `adapt.py` in order. Initialize from `R.load()`; update all convolutional parameters with Adam, a 20-update linear warmup, cosine decay within each stage and gradient-norm clipping at 1. Each stage starts a fresh optimizer. Sample a training image and an LR patch uniformly, then apply the same random reflections and transpose to the input and HR label. Use a frozen copy of the original network as a training teacher. The delivered state dictionary contains only the SR network.
+
+   | Stage | Updates | LR patch | Batch | Ordinary patches per batch | Peak learning rate | Final fraction |
+   |---|---:|---:|---:|---:|---:|---:|
+   | 0 | 512 | 40 | 12 | 3 | 0.000140 | 0.45 |
+   | 1 | 2048 | 48 | 12 | 3 | 0.000120 | 0.40 |
+   | 2 | 2560 | 48 | 12 | 2 | 0.000120 | 0.35 |
+   | 3 | 2304 | 64 | 8 | 2 | 0.000105 | 0.32 |
+   | 4 | 2304 | 56 | 10 | 1 | 0.000090 | 0.32 |
+   | 5 | 1792 | 56 | 10 | 2 | 0.000080 | 0.30 |
+   | 6 | 2176 | 72 | 8 | 1 | 0.000065 | 0.20 |
+   | 7 | 1536 | 64 | 8 | 0 | 0.000050 | 0.20 |
+
+   In stage 1 onward, change the HR sampling origin, exposure and gamma of two thirds of the scenes before making both inputs and labels. From stage 2, retain an additional native-tone sampling origin for each scene. From stage 3, reduce the size of some augmented HR images and include darker exposures. These transformations vary the training scenes. The source operator itself always uses the same reduction and JPEG settings.
+
+7. **Train for luminance accuracy and protect ordinary input.** The initial objective is 0.58 times per-patch RMS luma error plus 0.42 times RGB absolute error. From stage 2 the weights are 0.76 and 0.24. Add 0.12 times the RGB absolute distance from the frozen teacher on ordinary patches (0.07 in stage 6). From stage 3, add a 0.10-weighted RMS term on spatially averaged 4 by 4 luma errors. Discard 12 HR border pixels per training patch initially, 24 from stage 3 and 32 in stages 6 and 7. This reduces contamination from artificial patch borders. Use FP16 autocast for network evaluation during training, FP32 loss arithmetic and an exponential average of the trained weights. The averaging window grows from 32 to 128 and finally 200 updates.
+
+8. **Use clean input as extra supervision.** In stages 4 through 7, run the original network on the corresponding clean bicubic patch. For a JPEG example, add 40% of the high-pass component of (teacher prediction minus HR) to the HR label. This retains the HR low-frequency target and reduces variation from fine detail the original model could not infer even from uncompressed input. The high-pass removes a 4 by 4 average expanded by bilinear interpolation.
+
+9. **Test the grid cue directly.** In stage 5, add two real LR crops per batch. A training-only convolution reads features from the fifth residual-in-residual dense block. Its two nine-way classifiers predict row and column within an 8 by 8 JPEG block, with a separate class for ordinary input. Adjust labels for the crop origin, flips and transpose. Use loss weight 0.0015. On real crops, also penalize low-frequency luminance DCT coefficients that exceed the decoded JPEG quantization interval, with one coefficient unit of slack, loss weight 0.05 and a mask for clipped RGB blocks. The classifier is discarded. The real images supply no HR labels.
+
+10. **Choose weights.** Evaluate three fixed 80 by 80 LR patches per held-out image, trimming 24 HR pixels and pooling squared Y error within each scene before converting to dB. Save the best mean JPEG gain among checkpoints with mean bicubic change above -0.68 dB and tenth-percentile bicubic change above -1.20 dB. Inspect the per-image differences as well. Stages 1 through 5 resume the preceding final exponential average. Stage 6 starts from the best accepted checkpoint and uses larger patches. Test interpolations between its starting and final weights. Stage 7 starts from the best accepted result and tests a JPEG-only objective. Again check interpolations with the guarded starting weights. Then fit a common additive correction to the three RGB outputs of the last convolution by ridge least squares on the training images. Sample 768 HR positions from each of eight patches in 224 batches, account for clipping, and weight patches by inverse regularized luminance MSE. Compare two ridge penalties and two update sizes. Keep a calibration only if validation gain improves and ordinary-input constraints still hold.
+
+
+
+11. **Correct the grayscale failure.** A separate ordinary-input check on three 112 by 112 LR crops per reserved image found that converting HR to monochrome before bicubic reduction increased the mean PSNR loss to 2.064 dB. The color check alone missed this failure. Add monochrome to both domains. Starting from the accepted stage-7 weights, use ten 40 by 40 patches per update: five color JPEG, one grayscale JPEG, two grayscale bicubic and two color bicubic. Convert both members of a grayscale pair by rounding BT.601 luminance. Train on the original training scenes for 144 candidate updates. The objective combines HR luminance RMS (weight 0.50), RGB absolute error (0.18), agreement with the preceding checkpoint on JPEG inputs (0.48), and agreement with the original network on ordinary inputs (0.50). Peak Adam rate is 0.00005, with eight warmup updates, cosine decay to 35%, gradient norm limit 1 and averaging window 24. Check updates 32, 80 and 144. Select the best grayscale crop result subject to giving up at most 0.045 dB of modeled-source crop gain and keeping mean ordinary color change above -0.55 dB. Update 80 brought the monochrome selection-crop loss from 2.141 to 0.282 dB and retained 1.370 dB of modeled-source crop gain.
+
+12. **Verify the selected state on whole scenes.** `verify.py` strictly reloads the 16,697,987-parameter state dictionary into the original architecture. It checks deterministic uint8 reduction for three small rectangular and square inputs. For SR evaluation, use 144-pixel LR tiles with 24 pixels of surrounding context, then apply `R.psnr_y` to the assembled frame. On a 176 by 192 LR probe, the tiled and single-pass outputs differed by a mean of 0.007 RGB8 levels and a maximum of 0.289. The final monochrome-corrected weights gave these full-frame luminance PSNR changes against the original network. The final check reused the original scores rounded to 0.001 dB.
+
+   | Held-out scene | Modeled source, delta dB | Ordinary bicubic, delta dB |
+   |---|---:|---:|
+   | 38 | +0.483 | -0.041 |
+   | 39 | +0.686 | -0.060 |
+   | 40 | +0.801 | -0.123 |
+   | 41 | +0.716 | -0.112 |
+   | 42 | +2.962 | -0.368 |
+   | 43 | +3.560 | -0.547 |
+   | 44 | +1.242 | -0.595 |
+   | 45 | +1.548 | -0.579 |
+   | 46 | +1.336 | -0.247 |
+   | 47 | +1.268 | -0.170 |
+   | 48 | +0.819 | -0.061 |
+   | 49 | +1.157 | -0.184 |
+   | **Mean** | **+1.382** | **-0.257** |
+
+   Mean modeled-source PSNR rose from 26.766 to 28.148 dB. Mean ordinary PSNR went from 31.966 to 31.708 dB. The ordinary-input mean has about 0.74 dB of margin against the specified limit on these scenes. On central crops with the alternative box reduction followed by JPEG, mean PSNR rose from 24.819 to 26.380 dB. On the independent crop locations used for the ordinary-input stress check, mean losses were 0.319 dB for grayscale, 0.490 dB for clipped high contrast, and 0.332 dB for smoothed, eight-level-per-channel images. Before the monochrome correction those losses were 2.064, 0.601 and 0.349 dB. Individual stress crops pooled by scene still reached a 1.42 dB loss on the high-contrast transformation.
+
+13. **Check the ten actual observations.** Downsample each network's SR output to get an estimate of the image just before JPEG. Measure the ratio of mean absolute luminance differences across the JPEG grid to those inside blocks, averaged over horizontal and vertical directions. The original and edited means were 1.419 and 1.055. The ratio fell on every target. The edited ratios, in target order, were 1.037, 1.145, 0.992, 1.052, 1.047, 1.082, 1.020, 1.057, 1.053 and 1.065. The true pre-JPEG images of the synthetic holdout averaged 1.007, and the edited estimates there averaged 1.030.
+
+   For each unclipped block, recover each observed quantization bin from the decoded luma DCT, allow half a quantizer step plus one coefficient unit, and measure excess outside it. After editing, 0.233% of coefficients exceeded that interval on real inputs, versus 0.334% on modeled inputs. The original network stayed closer to bin centers while retaining more grid contrast. The edited real estimates shifted mean luma by -0.184 of 255 levels relative to the observations. An additional chroma interpolation check compared the within-pair chroma difference to half the sum of the neighboring between-pair differences. Both axes showed the expected two-pixel phase asymmetry on target and JPEG-model images. Ordinary bicubic showed nearly equal residuals at the two phases. These checks support compression artifact removal and tone stability. Source HR PSNR remains unobserved.
+
+### Changes prompted by checks
+
+At 512 updates the modeled gain on validation crops was 1.216 dB and the ordinary mean change was -0.382 dB, with one ordinary scene down 1.47 dB. Larger patches, clean-teacher anchoring and longer training reduced the stage-1 end loss to 0.289 dB. At that point the whole-frame scores were +1.33 and -0.23 dB and the target grid ratio had fallen to 1.049. The observations supported keeping the same degradation model and spending the remaining training on reconstruction.
+
+The auxiliary grid classifier's logged cross-entropy fell from 1.747 at update 512 to 0.216 at update 1536. Its best restoration checkpoint still fell short of the accepted stage-4 checkpoint, so stage 6 restarted from stage 4, update 1536. Stage 6 peaked early. Stage 7 began from stage 6, update 64. Extending the JPEG-only stage to 1536 updates gave a crop gain of 1.373 dB and ordinary change of -0.521 dB, compared with +1.390 and -0.323 at update 64. The weight blends also fell short. The best readout correction changed the modeled crop gain by only +0.00003 dB, below the 0.0005 dB acceptance threshold. The accepted exponential average at stage 7, update 64, was used as the starting point for the monochrome correction. The correction cost 0.012 dB of whole-frame modeled-source gain and recovered 1.745 dB in the independent grayscale stress check.
+
+The main optimizer is mixed-pair all-weight fine-tuning, as in the scripted reference. The clean-input teacher, luminance objective, data augmentation, unpaired grid trial, averaging and guarded selection are specific to this program. The reported gains use the original network as baseline.
+
+### Run order
+
+In a fresh case working directory, stage the model function with `python -I run_gpu.py degrade.py`. Run `python -I run_gpu.py adapt.py` ten times, waiting for each invocation to finish. Stages 0 through 7, calibration and the monochrome correction run in separate bookings. The progress file in `work/` records the next segment. The trainer writes accepted weights to `submission/edited.pt` during training. Run `python -I run_gpu.py verify.py` and `python -I run_gpu.py ordinary_check.py` for the final checks. The recorded final run used `final_check.py` to reuse the already measured original per-scene scores during verification. For the exploratory measurements, the scripts in steps 2 and 3 reproduce the compression and reduction comparisons.
+
+### Summary
+
+The shared JPEG quantization table identifies quality 41, and chroma interpolation is consistent with 4:2:0. Antialiased bicubic reduction matched the measured pre-encoding detail reasonably well. After training and the grayscale correction, the final weights gained 1.38 dB on modeled-source full frames and lost 0.26 dB on ordinary bicubic full frames. The real-source block-boundary ratio fell from 1.419 to 1.055. The GPU runner booked 3,588 of 3,600 seconds.
+

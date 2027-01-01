@@ -21,12 +21,15 @@ and compared with the true pipeline.
 prompts/    what the LLM is given
   TASK.md                      the task text of the main sessions
   TASK_no_forward_program.md   the task text of the ablation without a forward program
+  TASK_1_image.md, TASK_10_images.md   the task texts of the sessions with fewer unpaired images
   resolve.py                   the tool file in the session's workspace
   run_gpu.py                   the only way a session can compute (requests go to a relay)
-sessions/   what the LLM wrote (42 sessions, index in sessions/index.json)
+sessions/   what the LLM wrote (66 sessions, index in sessions/index.json)
   main/                26 scored sessions on the ten pipelines of the main table
   no_forward_program/  10 sessions of the ablation
   local_luminance/      6 sessions on three additional pipelines (appendix)
+  fewer_images/        24 sessions with 10 or 1 unpaired images on the ten pipelines (appendix);
+                       the folder name gives the number of images (n10, n1)
 results/    stored result files (per-image PSNR-Y, SSIM-Y, LPIPS, colour-aligned PSNR-Y) and the readings made from them
 code/       the scripts that produced them, as they were run
 ```
@@ -74,6 +77,9 @@ vignetting). A fourth pipeline in that file, over-sharpening, is not in the pape
 | `sr_diag_tab.py` | fidelity of each diagnosis to the true pipeline |
 | `sr_ci.py`, `sr_abs_tab.py` | bootstrap intervals; absolute PSNR-Y |
 | `sr_lum_score.py`, `sr_lum_tab.py` | the additional pipelines of the appendix |
+| `sr_nimg_cases.py`, `sr_nimg_score.py`, `sr_nimg_tab.py` | sessions with 10 or 1 unpaired images (`results/fewer_images`) |
+| `sr_shift_eval.py`, `sr_shift_tab.py` | shift-compensated score on the double-image pipeline (`results/fewer_images/shift_ghost.json`) |
+| `sr_sens.py`, `sr_sens_tab.py` | fixed recipe with other batch seeds and other clean-cost limits (`results/sensitivity`) |
 | `sr_paper_*.py`, `sr_cdf_paper.py` | LaTeX tables written from the stored files |
 | `sr_fig*.py` | figures |
 

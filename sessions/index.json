@@ -208,5 +208,173 @@
   "group": "local_luminance",
   "pipeline": "L:vignette",
   "folder": "sessions/local_luminance/L_vignette__db3f"
+ },
+ "0fe0": {
+  "group": "fewer_images",
+  "pipeline": "K:ghost",
+  "folder": "sessions/fewer_images/K_ghost__n1__0fe0",
+  "images": 1,
+  "round": "sr_nq"
+ },
+ "62b1": {
+  "group": "fewer_images",
+  "pipeline": "K:ghost",
+  "folder": "sessions/fewer_images/K_ghost__n10__62b1",
+  "images": 10,
+  "round": "sr_nq"
+ },
+ "a49d": {
+  "group": "fewer_images",
+  "pipeline": "O:s_curve",
+  "folder": "sessions/fewer_images/O_s_curve__n1__a49d",
+  "images": 1,
+  "round": "sr_nq"
+ },
+ "c8d1": {
+  "group": "fewer_images",
+  "pipeline": "O:s_curve",
+  "folder": "sessions/fewer_images/O_s_curve__n10__c8d1",
+  "images": 10,
+  "round": "sr_nq"
+ },
+ "a0f7": {
+  "group": "fewer_images",
+  "pipeline": "H:blur_noise",
+  "folder": "sessions/fewer_images/H_blur_noise__n1__a0f7",
+  "images": 1,
+  "round": "sr_nr"
+ },
+ "c7db": {
+  "group": "fewer_images",
+  "pipeline": "H:blur_noise",
+  "folder": "sessions/fewer_images/H_blur_noise__n10__c7db",
+  "images": 10,
+  "round": "sr_nr"
+ },
+ "440c": {
+  "group": "fewer_images",
+  "pipeline": "K:aniso",
+  "folder": "sessions/fewer_images/K_aniso__n10__440c",
+  "images": 10,
+  "round": "sr_nr"
+ },
+ "eec4": {
+  "group": "fewer_images",
+  "pipeline": "K:aniso",
+  "folder": "sessions/fewer_images/K_aniso__n1__eec4",
+  "images": 1,
+  "round": "sr_nr"
+ },
+ "93dc": {
+  "group": "fewer_images",
+  "pipeline": "H:blur_jpeg",
+  "folder": "sessions/fewer_images/H_blur_jpeg__n10__93dc",
+  "images": 10,
+  "round": "sr_ns"
+ },
+ "bf75": {
+  "group": "fewer_images",
+  "pipeline": "H:blur_jpeg",
+  "folder": "sessions/fewer_images/H_blur_jpeg__n1__bf75",
+  "images": 1,
+  "round": "sr_ns"
+ },
+ "7a4d": {
+  "group": "fewer_images",
+  "pipeline": "H:blur_noise_jpeg",
+  "folder": "sessions/fewer_images/H_blur_noise_jpeg__n1__7a4d",
+  "images": 1,
+  "round": "sr_ns"
+ },
+ "a812": {
+  "group": "fewer_images",
+  "pipeline": "H:blur_noise_jpeg",
+  "folder": "sessions/fewer_images/H_blur_noise_jpeg__n10__a812",
+  "images": 10,
+  "round": "sr_ns"
+ },
+ "508f": {
+  "group": "fewer_images",
+  "pipeline": "K:disk",
+  "folder": "sessions/fewer_images/K_disk__n1__508f",
+  "images": 1,
+  "round": "sr_ns"
+ },
+ "e94b": {
+  "group": "fewer_images",
+  "pipeline": "K:disk",
+  "folder": "sessions/fewer_images/K_disk__n10__e94b",
+  "images": 10,
+  "round": "sr_ns"
+ },
+ "10e1": {
+  "group": "fewer_images",
+  "pipeline": "O:adobe_as_srgb",
+  "folder": "sessions/fewer_images/O_adobe_as_srgb__n10__10e1",
+  "images": 10,
+  "round": "sr_ns"
+ },
+ "ccea": {
+  "group": "fewer_images",
+  "pipeline": "O:adobe_as_srgb",
+  "folder": "sessions/fewer_images/O_adobe_as_srgb__n1__ccea",
+  "images": 1,
+  "round": "sr_ns"
+ },
+ "5cdb": {
+  "group": "fewer_images",
+  "pipeline": "O:matrix_601_709",
+  "folder": "sessions/fewer_images/O_matrix_601_709__n1__5cdb",
+  "images": 1,
+  "round": "sr_ns"
+ },
+ "d692": {
+  "group": "fewer_images",
+  "pipeline": "O:matrix_601_709",
+  "folder": "sessions/fewer_images/O_matrix_601_709__n10__d692",
+  "images": 10,
+  "round": "sr_ns"
+ },
+ "00c8": {
+  "group": "fewer_images",
+  "pipeline": "O:white_balance",
+  "folder": "sessions/fewer_images/O_white_balance__n1__00c8",
+  "images": 1,
+  "round": "sr_ns"
+ },
+ "ddb8": {
+  "group": "fewer_images",
+  "pipeline": "O:white_balance",
+  "folder": "sessions/fewer_images/O_white_balance__n10__ddb8",
+  "images": 10,
+  "round": "sr_ns"
+ },
+ "0a9d": {
+  "group": "fewer_images",
+  "pipeline": "H:blur_noise",
+  "folder": "sessions/fewer_images/H_blur_noise__n10__0a9d",
+  "images": 10,
+  "round": "sr_nt"
+ },
+ "d7a2": {
+  "group": "fewer_images",
+  "pipeline": "K:aniso",
+  "folder": "sessions/fewer_images/K_aniso__n10__d7a2",
+  "images": 10,
+  "round": "sr_nt"
+ },
+ "2f99": {
+  "group": "fewer_images",
+  "pipeline": "O:matrix_601_709",
+  "folder": "sessions/fewer_images/O_matrix_601_709__n10__2f99",
+  "images": 10,
+  "round": "sr_nt"
+ },
+ "1fcc": {
+  "group": "fewer_images",
+  "pipeline": "O:white_balance",
+  "folder": "sessions/fewer_images/O_white_balance__n10__1fcc",
+  "images": 10,
+  "round": "sr_nt"
  }
 }

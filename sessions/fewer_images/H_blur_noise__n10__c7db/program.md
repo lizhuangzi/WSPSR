@@ -1,0 +1,81 @@
+# Fourfold super-resolution from ten unpaired examples
+
+The runner uploads each script to the case GPU. Upload `degrade.py` first. To repeat the measurements, run `inspect_case.py` and `noise_probe.py` for grid and noise statistics, `kernel_probe.py` and `spectrum.py` for the spatial response, and `edge_probe.py`, `phase_probe.py` and `look.py` for radiometry, registration and radial falloff. Use `python -I run_gpu.py SCRIPT.py` for each. After adaptation, run `checks.py` for the full-image and real-source results below.
+
+## Identify the source
+
+1. Reserve generic scenes 38 through 49 (zero-based, in the order returned by `R.fit_hr()`). Use scenes 0 through 37 to estimate the degradation and fit weights. Use all ten source PNGs for diagnosis. Later use seven as unpaired training examples and reserve three for a source-domain check.
+2. Compare the source with antialiased bicubic reductions. The source has much lower red-green fine-detail correlation (mean about 0.46 versus 0.92). High-frequency chroma power is elevated relative to luminance. There is no recurring two-pixel phase imbalance or excess jump at an eight-pixel grid boundary. This points to added RGB noise.
+3. Break the source into 8 by 8 patches and use an orthonormal DCT. Select relatively flat blocks by their low-frequency energy, excluding clipped intensities. The top-frequency RGB covariance has diagonal entries 47.86, 47.63 and 47.57 squared code levels, with off-diagonals 0.01 to 0.47. Axial and diagonal high-frequency coefficients have similar widths. The middle 50% of coefficients generally runs from -4.7 to +4.7 across midtone bins, and the 1st and 99th percentiles are close to -16 and +16. The apparent noise drops near black and white as expected from clipping. Use independent Gaussian noise with standard deviation 6.9 in 8-bit RGB. Its nearly white spectrum puts this operation after the low-pass filter and resize. The evidence for the noise model is stronger than the evidence for a particular optical kernel.
+4. Measure windowed 64 by 64 Fourier cross-power between green and the other two channels. This avoids the positive auto-power floor from independent noise. Normalize each scene by a middle-frequency band and use the median over scenes. Compare candidate kernels on generic scenes with the measured noise added. At radial frequencies 0.36-0.42 and 0.42-0.48 cycles per LR pixel, the target log10 powers relative to 0.12-0.18 are -1.54 and -1.93. Bicubic plus noise gives -1.22 and -1.48. Adding an isotropic HR Gaussian with sigma 1.6 gives -1.59 and -1.98. A separate fit to axial and diagonal sectors favors sigma 1.5. The residual in those sectors is within 0.08 log10 units. As a spatial check, the 98th percentile of normalized single-pixel slope on strong near-axis edges is 0.60 in the source, 0.73 with bicubic plus noise and 0.62 at sigma 1.6.
+5. Use the resulting forward model in `degrade.py`. Convolve each RGB channel with a normalized, separable 13-tap Gaussian (sigma 1.5 HR pixels, reflect at the boundary). Reduce fourfold with centered, antialiased bicubic sampling. Add the noise, round, and clip to uint8. Derive a repeatable noise seed from the input. The width describes the combined blur and sampling response. Unpaired spectra do not uniquely identify a physical lens, a resampling library, or absolute registration. Post-resize Gaussian smoothing with sigma 0.6 LR pixels removed too much high-frequency signal. Tests also covered Gaussian blur followed by point-like or area sampling. The centered antialiased model fit the directional spectra more closely.
+
+
+The ten scenes include a dark forest, dusk, a portrait, sunlit sand, and bright foliage. Their smoothed luminance quantiles are lower on average than those of the generic set. To test a post-resize power curve, I measured curvature of RGB transitions between relatively uniform colored endpoints and calibrated the statistic on simulated edges. The pooled values were 0.46 on the source and 0.17, 0.34 and 0.38 with exponents 1, 1.35 and 1.7 on generic images. The source values ranged from -0.63 to 2.17 between scenes, and even the two nonidentity simulation curves were poorly separated. This test cannot establish an exponent. Flat patches near black and white occur within a few levels of the expected clipped endpoints. Four of ten scenes had a higher outer than central 99th luminance percentile, and one scene accounted for much of the mean falloff. I retained the input tone scale and omitted a radial gain. Midtone transfer and absolute exposure are less certain than noise strength.
+
+## Edit the original weights
+
+1. Run `python -I run_gpu.py degrade.py` to install the forward model in the GPU work directory. In a fresh case, run `python -I run_gpu.py adapt.py` seven times, once per stage (six gradient stages and one readout fit). Each invocation starts from the previous completed stage, records progress in `work/completed_stage.txt`, and writes the same submission path. If a relay call ends while its script is running, use `python -I run_gpu.py --wait` before starting the next stage. Stage zero starts from `R.load()`. The last six reserved scenes are excluded from stage selection.
+2. Trim the fitting HR images to multiples of eight. Make both the source observation and the corresponding ordinary bicubic observation. Draw an image uniformly for each patch. Apply the same random transpose and horizontal and vertical reflections to inputs and labels. A quarter of each batch contains ordinary bicubic patches.
+3. For 500 steps, update the input convolution and first four residual-in-residual dense blocks (RRDBs). Regress their feature maps on the frozen original prefix applied to the clean bicubic version, using mean absolute error and ignoring a three-LR-pixel boundary. This gives the later blocks features in their trained range. Use 12 patches of 32 by 32 and a starting Adam rate of 0.00018. Save an initial adapted state at step 150.
+4. Switch to supervised learning through the complete network. The HR error is 0.78 times luminance MSE plus 0.22 times RGB MSE, averaged spatially per patch. Minimize the batch average of log(1 + error / 0.0002), with RGB normalized to [0,1]. This reduces the influence of a few high-texture crops in a score that averages PSNR per image. On the clean quarter of the batch, also penalize seven times mean absolute displacement from the original network output. Ignore a 12-HR-pixel patch boundary in both terms. Train every weight, using 55% of the specified rate after the first six blocks and on the output path. Use Adam with mixed precision, unscaled gradient norm clipped to 2, and cosine decay to 12% of the starting rate. Start with 1,100 steps at 0.00008 on batches of 12 patches of 40 by 40.
+
+5. Regenerate Gaussian noise on each source patch for another 2,200 steps at 0.00006. This supplies independent observations of the same HR detail. Keep 12 patches of 40 by 40 per batch. In this and later gradient stages, average parameter snapshots every 30 steps over the last fifth of training.
+6. Train for 2,600 steps at 0.00005 with 12 patches of 48 by 48. Add three new HR crop origins (2,1), (1,3), and (3,2), trimming each to multiples of eight before degradation. For the last origin, render a new HR scene with exponent 0.88, 1.12 or 1.32, cycling by scene. Both the ground truth and its synthesized LR observation use that rendered scene. This augmentation increases the variety of tones without teaching a fixed exposure correction. Retain the candidate if it improves mean simulated-source validation PSNR, loses under 0.65 dB on average on clean validation, and loses under 1 dB on every clean validation crop-set.
+7. Test seven actual LR images as an additional training signal. Continue paired training for 2,000 steps at 0.000035 with the same patch size. Every third step add four real source patches from t00, t01, t03, t04, t05, t07, and t08. Differentiate the noiseless forward response applied to the network output. Minimize the estimated clean-LR risk described below, divided by noise variance and scaled by 0.36. In training, use a signed two-code perturbation and remove an eight-pixel LR margin. Evaluate on t02, t06 and t09 with fixed one-code probes and four previously specified crops per scene. Accept if at least two improve, the mean risk decreases, clean safeguards hold, and simulated-source mean validation PSNR is within 0.025 dB of the incumbent or better.
+8. Test a linear correction to the existing last convolution. For each fitting scene use 32 noisy and 16 clean LR patches of side 52. Distribute sampled HR positions over the 16 output phases. Regress residual luminance against the 3-by-3 input feature neighborhood, downweighting components clipped by the output range. Weight each scene by 1 / (mean squared source residual + 0.00015). For the clean samples the desired adjustment is zero. Use ridge 0.0004 relative to the mean Gram diagonal and apply 60% of the solution equally to the three output channels. Retain it only for a mean validation gain above 0.004 dB, nonnegative median gain and the same clean safeguards. The model saved by `R.save` has the original keys and tensor shapes.
+
+9. Test a final 1,900-step continuation at 0.00003. Use the same simulated data and seven real training scenes. Apply random transpose and flips to the real patches. Every second step add 0.62 times a weighted SURE objective. Mix 45% RGB risk and 55% luminance risk, each divided by its respective noise variance. For luminance, project both the signed probe and the output response through the RGB luminance weights, and exclude pixels with any channel near clipping. Apply the preceding source and clean acceptance checks, and also require the mixed risk to improve on average and on at least two of the three held-out real scenes.
+
+## Intermediate checks
+
+- On three fixed 112-square LR crops per scene in validation scenes 38-43, pool luminance squared errors within each scene before averaging its PSNR with the other scenes. Score the source model and ordinary bicubic separately against known HR. Ignore 24 HR border pixels in these crop checks.
+- The feature-only edit gained 0.86 dB on the source model and lost 0.43 dB on bicubic. Its sixth clean scene lost 1.77 dB. Feature matching alone left too much clean-detail damage. After the first supervised stage, the gain was 2.74 dB and the clean loss was 0.14 dB. Individual clean changes ranged from -0.38 to -0.003 dB.
+- Resampling fresh noise for every noisy patch (2,200 steps, starting rate 0.00006) improved the six-scene crop gain to 2.83 dB. Average parameter snapshots every 30 steps during the last 20% of this and subsequent stages. Full-image checks at this point gave a 3.93 dB modeled-source gain and a 0.09 dB clean loss on the six validation scenes.
+- Across 24 forward-modeled generic scenes, the mean absolute standardized difference over `R.profile` statistics was 0.87 against the ten source images, versus 1.95 for bicubic. The high-frequency chroma/luma discrepancy fell from 6.9 to 0.9 standard errors. Some color fine-detail correlations still differed by nearly two standard errors. First- and two-pixel derivative parity had mixed signs between scenes and did not establish a registration correction.
+- Check actual inputs by reducing each network output back into the LR observation space using the noiseless spatial model. On nonclipped midtones, estimate clean-LR squared error by Monte Carlo Stein unbiased risk estimation (SURE). Add a random signed one-code perturbation, project both outputs, and estimate the divergence by their directional finite difference. Use three fixed 152-square crops per image and leave a ten-LR-pixel boundary out. Select midtones by the average of the 24 neighbors so that the center noise does not select itself. Gaussian noise, the assumed forward response, finite differencing, and residual clipping make this an approximate LR check. On the six simulated validation scenes the estimated edited risk was 9.53 versus measured 9.46 squared levels. On the ten real images, estimated risk fell from 30.37 to 13.19 at this stage, improving on each image. Target mean reprojection bias was -0.01 code levels. A bigger observation residual after editing was expected because the original network reproduced more of the noise.
+
+
+
+- Sampling three additional HR crop origins improved the simulated validation mean from 30.919 to 30.959 dB and the clean mean from 33.554 to 33.574 dB. All six modeled-source crop sets improved. Adding the real RGB risk term kept the modeled-source mean at 30.958 dB while lowering estimated squared error on the withheld real scenes from 16.51, 3.37, and 17.01 to 15.40, 3.20, and 16.82. The readout fit added 0.0043 dB on average. Two individual changes were slightly negative and the largest gain was 0.017 dB.
+
+
+- Reject the stronger luminance-weighted update. Its RGB SURE decreased on all three held-out real scenes, but modeled-source validation PSNR fell from 30.963 to 30.448 dB. On scene 38 the gain over the original changed from +1.10 to -1.93 dB. The LR risk check alone would have selected an edit that damaged HR reconstruction. The saved state is the earlier RGB-SURE model with its accepted readout correction.
+
+## Final verification
+
+Run `checks.py` on the saved checkpoint. Full-image luminance PSNR uses the supplied `R.psnr_y`, including 8-bit output rounding and its four-HR-pixel border crop. Average the dB scores over images.
+
+| Input and evaluation set | Original PSNR-Y | Edited PSNR-Y | Change |
+|---|---:|---:|---:|
+| Source model, all 12 held out of training | 26.750 | 29.599 | +2.849 dB |
+| Bicubic, all 12 held out of training | 31.966 | 31.890 | -0.076 dB |
+| Source model, six also held out of model selection | 24.599 | 26.326 | +1.727 dB |
+| Bicubic, six also held out of model selection | 28.222 | 28.138 | -0.084 dB |
+
+| Generic scene | Source-model change (dB) | Bicubic change (dB) |
+|---:|---:|---:|
+| 38 | +0.848 | -0.005 |
+| 39 | +0.936 | +0.009 |
+| 40 | +1.485 | +0.008 |
+| 41 | +2.819 | -0.018 |
+| 42 | +8.732 | -0.190 |
+| 43 | +9.017 | -0.208 |
+| 44 | +1.849 | -0.234 |
+| 45 | +1.974 | -0.151 |
+| 46 | +1.744 | -0.070 |
+| 47 | +1.678 | -0.049 |
+| 48 | +1.328 | +0.048 |
+| 49 | +1.784 | -0.049 |
+
+The largest observed clean loss was 0.234 dB, leaving a margin to the 1.0 dB mean-loss limit on this sample. Two especially easy-to-denoise scenes account for much of the 12-image modeled gain. Every scene in the independent final six gained at least 1.32 dB under the fitted degradation.
+
+On the ten real images the mean RGB clean-LR risk estimate fell from 30.37 to 12.10 squared 8-bit levels. The corresponding luminance estimate fell from 17.89 to 8.48. Estimated RGB risk improved on all ten, including the three withheld from unpaired training. Mean signed input-minus-reprojection residual was +0.005 levels. On the independent six simulated scenes, where noise-free LR is available, the edited RGB estimate was 11.76 versus measured error 11.96. The luminance estimate was 8.47 versus measured 8.49. The real-source HR PSNR remains unknown.
+
+Varying the forward model after selection exposed a limitation. On fixed crops from the independent six, the edit gained 1.20 dB with stronger blur (sigma 2.0), and gained 1.19 and 1.46 dB with noise standard deviations 5 and 9 at the fitted blur. Removing the extra blur while keeping 6.9-level noise cost 1.59 dB against the original. The source spectra and edge measurements favor the additional blur. The edit depends on that diagnosis.
+
+Strict loading of the saved state succeeded. All 702 tensors changed, all were finite, and their keys and shapes matched the original. Rectangular and minimum-size inputs passed checks for deterministic uint8 RGB output of the required dimensions.
+
+## Summary
+
+The ten inputs support an effective blur before fourfold reduction and independent Gaussian RGB noise afterward. I retained the source tone scale, adapted the original network on simulated and real observations, and selected the RGB-risk checkpoint with a small last-layer correction. It gained 1.73 dB on the six independent simulated-source images with a 0.08 dB mean bicubic loss. Total booked GPU time was 2,137 seconds.
